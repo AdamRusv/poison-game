@@ -71,7 +71,7 @@ func _ready() -> void:
 	pageFlipMaterial = atlasSinglePageSprite.material
 	coverMaterial = coverSprite.material
 	activeMaterial = coverMaterial
-	coverMaterial.set_shader_parameter("progress" , 0)
+	activeMaterial.set_shader_parameter("progress" , 0)
 	mapHolder.visible = false
 	_set_bend_amount(0)
 	_set_page_progress(0.0) # start book closed
