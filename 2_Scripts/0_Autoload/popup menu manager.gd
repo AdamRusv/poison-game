@@ -54,7 +54,7 @@ func _create_credits_menu() -> CreditsMenuManager:
 	creditsMenu = _create_menu(creditsMenuRef)
 	return creditsMenu
 
-func _create_settings_menu() -> SettingsMenuManager:
+func _create_settings_menu(showReset : bool = false) -> SettingsMenuManager:
 	settingdMenu = _create_menu(settingsMenuRef)
 	return settingdMenu
 

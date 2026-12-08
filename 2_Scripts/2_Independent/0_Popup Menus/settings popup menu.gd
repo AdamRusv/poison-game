@@ -13,6 +13,10 @@ var gamestateJSON : GamestateJSON = GamestateJSON.new()
 
 func _ready() -> void:
 	gamestateJSON._load_gamestate()
+	
+	if get_tree().current_scene.name != "Title":
+		reset.visible = false
+	
 	_set_connections()
 func _set_connections():
 	fullscreen.onClicked.connect(Settings._toggle_fullscreen)
