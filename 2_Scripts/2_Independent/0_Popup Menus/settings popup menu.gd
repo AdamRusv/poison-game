@@ -28,6 +28,16 @@ func _set_connections():
 	
 	reset.onClicked.connect(_reset_save)
 
+	for button in [fullscreen, reset]:
+		button.onEnter.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_HOVER_SFX, -10.0))
+		button.onClicked.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES))
+
+	for button in [master, music, sfx]:
+		button.onLeftEnter.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_HOVER_SFX, -10.0))
+		button.onRightEnter.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_HOVER_SFX, -10.0))
+		button.onLeftClicked.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES))
+		button.onRightClicked.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES))
+
 func _process(delta: float) -> void:
 	_update_labels()
 

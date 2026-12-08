@@ -5,6 +5,7 @@ var menuMusicIntro : AudioStream = preload("res://0_Art/1_Audio/0_Music/0_Menu/A
 var menuMusicLoop : AudioStream = preload("res://0_Art/1_Audio/0_Music/0_Menu/Atropa_Menu Loop.wav")
 
 const MUSIC_FADE_DURATION : float = 0.5
+const REGION_FADE_DURATION : float = 1.0
 
 var playingIntro : bool = false
 var playingMenu : bool = false
@@ -100,7 +101,7 @@ func _set_region_music(music : RegionMusic, layerCount : int):
 	if hasMenuTrack:
 		regionTransitionTween.tween_property(currentTrack, "volume_db", -80, MUSIC_FADE_DURATION)
 	for player in stemPlayers:
-		regionTransitionTween.tween_property(player, "volume_db", -80, MUSIC_FADE_DURATION)
+		regionTransitionTween.tween_property(player, "volume_db", -80, REGION_FADE_DURATION)
 	regionTransitionTween.chain().tween_callback(_finish_region_transition)
 
 func _finish_region_transition():
@@ -119,16 +120,15 @@ func _finish_region_transition():
 func _start_region_music(music : RegionMusic, layerCount : int):
 	_clear_stems()
 	currentRegionMusic = music
-	unlockedLayers = 0
+	unlockedLayers = clampi(layerCount, 0, music.stems.size())
 	
-	# every stem is created muted, then started together so they stay in sync
-	for stem in music.stems:
-		stemPlayers.append(_create_player(stem, &"Music", -80))
+	# All stems start together so they stay in sync.
+	for i in range(music.stems.size()):
+		var volume : float = 0.0 if i < unlockedLayers else -80.0
+		stemPlayers.append(_create_player(music.stems[i], &"Music", volume))
 		layerTweens.append(null)
 	for player in stemPlayers:
 		player.play()
-	
-	_set_unlocked_layers(layerCount, false, 0.1) # song start
 
 func _set_unlocked_layers(layerCount : int, onNextSection : bool = true, fadeTime : float = 0.0):
 	layerCount = clampi(layerCount, 0, stemPlayers.size())
@@ -179,10 +179,34 @@ func _set_bus_volume(busName : String, newVolume : int):
 	var volume : float = linear_to_db(linearVolume) + -5
 	AudioServer.set_bus_volume_db(busIndex, volume)
 
-func _create_sfx(soundSFX : AudioStream, innateVolume : float = 0):
+func _create_sfx(soundSFX : AudioStream, innateVolume : float = 0, pitchScale : float = 1.0, pitchShift : float = 1.0):
 	var audioPlayer : AudioStreamPlayer = _create_player(soundSFX, &"SFX", innateVolume)
+	audioPlayer.pitch_scale = pitchScale
+	if pitchShift != 1.0:
+		var sfxBusIndex : int = AudioServer.get_bus_index(&"SFX")
+		if sfxBusIndex < 0:
+			push_error("Cannot pitch-shift SFX: the SFX audio bus is missing.")
+			audioPlayer.queue_free()
+			return
+		var busName : StringName = StringName("SFXPitchShift" + str(audioPlayer.get_instance_id()))
+		var effect : AudioEffectPitchShift = AudioEffectPitchShift.new()
+		effect.fft_size = AudioEffectPitchShift.FFT_SIZE_512
+		effect.pitch_scale = pitchShift
+		AudioServer.add_bus(sfxBusIndex)
+		AudioServer.set_bus_name(sfxBusIndex, busName)
+		AudioServer.set_bus_send(sfxBusIndex, &"SFX")
+		AudioServer.add_bus_effect(sfxBusIndex, effect)
+		audioPlayer.bus = busName
+		audioPlayer.finished.connect(_release_pitch_shift_bus.bind(busName))
 	audioPlayer.finished.connect(audioPlayer.queue_free)
 	audioPlayer.play()
+
+func _release_pitch_shift_bus(busName : StringName):
+	# Let the pitch-shift buffer finish before removing the bus.
+	await get_tree().create_timer(0.1).timeout
+	var busIndex : int = AudioServer.get_bus_index(busName)
+	if busIndex >= 0:
+		AudioServer.remove_bus(busIndex)
 
 func _create_player(stream : AudioStream, bus : StringName, volume : float = 0) -> AudioStreamPlayer:
 	var audioPlayer : AudioStreamPlayer = AudioStreamPlayer.new()

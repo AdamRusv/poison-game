@@ -18,6 +18,7 @@ var bbcodeManager : BBCodePaperManager = BBCodePaperManager.new()
 var paperInfo : PaperInfo = null
 var canBePacket : bool = true
 var isPacket : bool = false
+var paperGrabSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/paper grab1.wav")
 
 var spawnLocationPosition : Vector2 = Vector2(520, 640)
 var spawnLocation : SpawnLocations = SpawnLocations.fromPlayer
@@ -54,6 +55,8 @@ func _on_down():
 	if paperIsMoving == true:
 		return
 	super._on_down()
+	var pitchShift : float = pow(2.0, randf_range(-2.0, 2.0) / 12.0)
+	SoundManager._create_sfx(paperGrabSFX, 0.0, 1.0, pitchShift)
 	playmat.paperHolder.move_child(self, playmat.paperHolder.get_children().size() - 1)
 	_squish_paper()
 

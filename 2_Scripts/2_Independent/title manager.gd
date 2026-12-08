@@ -11,7 +11,12 @@ var gamestateJSON : GamestateJSON = GamestateJSON.new()
 func _ready() -> void:
 	gamestateJSON._load_gamestate()
 	_set_connections()
+
 func _set_connections():
+	for button in [playButton, settingsButton, quitButton, creditsButton]:
+		button.onEnter.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_HOVER_SFX, -10.0))
+		button.onClicked.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES))
+
 	playButton.onClicked.connect(_play)
 	settingsButton.onClicked.connect(_open_settings)
 	quitButton.onClicked.connect(_quit)

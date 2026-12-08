@@ -2,6 +2,10 @@ extends Control
 
 class_name DefaultButton
 
+const MENU_HOVER_SFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/click1.ogg")
+const MENU_ACTIVATION_SFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/click3.ogg")
+const MENU_ACTIVATION_PITCH_TWO_SEMITONES : float = 1.122462048309373
+
 @export_category("Reference")
 @export var buttonSelf : Button
 ##must be a nineslice or texturerect!!
