@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://dsk6k5x0e30hn" path="res://2_Scripts/2_Independent/poison manager.gd" id="6_pq3d1"]
 [ext_resource type="Script" uid="uid://v10r8rve43tc" path="res://2_Scripts/2_Independent/cups manager.gd" id="7_3udmd"]
 [ext_resource type="Texture2D" uid="uid://b7py7frxrgru7" path="res://0_Art/New_Art(Needs Sorting)/Portraits/Region .Tut/indoorTavernBackground p2.png" id="8_68y56"]
+[ext_resource type="Script" uid="uid://d0sn04kmr6j7a" path="res://1_Scenes/0_Screens/portrait animator.gd" id="8_q7okk"]
+[ext_resource type="Script" uid="uid://ckffd2y7cgkcv" path="res://1_Scenes/0_Screens/portrait manager.gd" id="8_wsies"]
 [ext_resource type="Texture2D" uid="uid://bpyhd8ikxmu2i" path="res://0_Art/New_Art(Needs Sorting)/Portraits/Region .Tut/Frame.png" id="9_vrhoy"]
 [ext_resource type="Texture2D" uid="uid://flm20d8isxx2" path="res://0_Art/2_PNGs/travel button-Sheet.png" id="10_fn5ot"]
 [ext_resource type="Texture2D" uid="uid://bdshut3fcuu62" path="res://0_Art/New_Art(Needs Sorting)/Portraits/Region .Tut/Outside-Sheet.png" id="10_kbhv0"]
@@ -25,6 +27,7 @@
 [ext_resource type="Script" uid="uid://coy0g8tjc8t7i" path="res://2_Scripts/2_Independent/players manager.gd" id="12_ywih6"]
 [ext_resource type="Texture2D" uid="uid://brkvp2w453xgk" path="res://0_Art/2_PNGs/payer username-Sheet.png" id="14_c4l6l"]
 [ext_resource type="Script" uid="uid://gp81tvupt8kv" path="res://2_Scripts/3_Dependent/country info.gd" id="14_nsmby"]
+[ext_resource type="Texture2D" uid="uid://bak5vp08j0o5n" path="res://0_Art/New_Art(Needs Sorting)/Portraits/Region 1/Forge-Sheet.png" id="14_wsies"]
 [ext_resource type="Script" uid="uid://dn3cxe2u865qv" path="res://2_Scripts/3_Dependent/single page.gd" id="15_gdeut"]
 [ext_resource type="Script" uid="uid://b27f4t7nco0r0" path="res://2_Scripts/3_Dependent/atlas holder.gd" id="16_jnf4t"]
 [ext_resource type="Texture2D" uid="uid://8csco8snt68o" path="res://0_Art/2_PNGs/poison sword.png" id="17_kbhv0"]
@@ -44,15 +47,15 @@ shader_parameter/speed = Vector2(-0.4, 0.4)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2y7yb"]
 atlas = ExtResource("10_kbhv0")
-region = Rect2(0, 0, 213, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6cxtl"]
 atlas = ExtResource("11_6wd5l")
-region = Rect2(0, 0, 213, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m3u72"]
 atlas = ExtResource("12_kqvvj")
-region = Rect2(0, 0, 213, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqukk"]
+atlas = ExtResource("14_wsies")
 
 [sub_resource type="Resource" id="Resource_nsmby"]
 script = ExtResource("15_gdeut")
@@ -1104,41 +1107,57 @@ patch_margin_top = 5
 patch_margin_right = 5
 patch_margin_bottom = 5
 
-[node name="Character" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1308443707]
+[node name="Character" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1308443707 node_paths=PackedStringArray("containers")]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_right = -2
+script = ExtResource("8_wsies")
+containers = [NodePath("Tutorial Region Background"), NodePath("Region 1 Background")]
 
-[node name="New Background" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character" unique_id=410841854]
+[node name="Tutorial Region Background" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character" unique_id=410841854]
 layout_mode = 2
 theme_override_constants/margin_left = 3
 theme_override_constants/margin_top = 3
+script = ExtResource("8_q7okk")
 
-[node name="BG" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/New Background" unique_id=1887763917]
+[node name="BG" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/Tutorial Region Background" unique_id=1887763917]
 layout_mode = 2
 offset_transform_position = Vector2(2, 2)
 texture = ExtResource("8_68y56")
 stretch_mode = 2
 
-[node name="Window Frame" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/New Background" unique_id=1064177767]
+[node name="Window Frame" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/Tutorial Region Background" unique_id=1064177767]
 layout_mode = 2
 offset_transform_position = Vector2(2, 2)
 texture = ExtResource("9_vrhoy")
 stretch_mode = 2
 
-[node name="Outside" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/New Background" unique_id=222066294]
+[node name="Outside" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/Tutorial Region Background" unique_id=222066294]
 layout_mode = 2
 texture = SubResource("AtlasTexture_2y7yb")
 stretch_mode = 2
 
-[node name="Grass" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/New Background" unique_id=1010988850]
+[node name="Grass" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/Tutorial Region Background" unique_id=1010988850]
 layout_mode = 2
 texture = SubResource("AtlasTexture_6cxtl")
 stretch_mode = 2
 
-[node name="Candle" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/New Background" unique_id=2114489000]
+[node name="Candle" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/Tutorial Region Background" unique_id=2114489000]
 layout_mode = 2
 texture = SubResource("AtlasTexture_m3u72")
+stretch_mode = 2
+
+[node name="Region 1 Background" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character" unique_id=1452728162]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+script = ExtResource("8_q7okk")
+
+[node name="BG" type="TextureRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character/Region 1 Background" unique_id=2093371190]
+layout_mode = 2
+offset_transform_position = Vector2(2, 2)
+texture = SubResource("AtlasTexture_fqukk")
 stretch_mode = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character" unique_id=556527173]
