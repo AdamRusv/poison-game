@@ -177,6 +177,7 @@ focus_mode = 0
 flat = true
 
 [node name="quit" type="MarginContainer" parent="VBoxContainer" unique_id=1669184021 node_paths=PackedStringArray("buttonSelf", "visual")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

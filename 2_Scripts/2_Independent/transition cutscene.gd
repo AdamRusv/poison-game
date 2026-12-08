@@ -39,7 +39,7 @@ func _ready() -> void:
 	gamestateJSON._load_gamestate()
 	
 	_hide_and_setup_all()
-	totalEncounters = _get_total_encounters_for_current_region()
+	totalEncounters = gameTimeline._get_total_encounters_for_current_region()
 	regionNumber = _get_region_number()
 	currentEncounterNumber = gameTimeline._get_current_encounter_number()
 	
@@ -119,8 +119,8 @@ func _set_next_region_map_nodes():
 		nextMapEncounterNodes.append(mapEncounterNode)
 		nextVisualMapHolder.add_child(mapEncounterNode)
 func _set_player_pos():
-	if transitionEncounter.transitionState == TransitionManager.TransitionStates.mainMenuTraveling && currentEncounterNumber > 1:
-		currentEncounterNumber -= 1
+	#if transitionEncounter.transitionState == TransitionManager.TransitionStates.mainMenuTraveling && currentEncounterNumber > 1:
+		#currentEncounterNumber -= 1
 	await get_tree().process_frame
 	var playerPos : Vector2 = Vector2.ZERO
 	playerPos = mapEncounterNodes[currentEncounterNumber - 1]._get_global_icon_center()
@@ -162,18 +162,6 @@ func _get_region_number() -> int:
 			newRegionNumber += 1
 	return newRegionNumber
 
-func _get_total_encounters_for_current_region() -> int:
-	var newTotalEncounters : int = 1
-	
-	for i in range(_get_timeline_index_of_current_region_start() + 1, gameTimeline.timeline.size()):
-		var region : RegionInfo = gameTimeline.timeline[i]
-		if region.increaseRegion == true:
-			break
-		
-		newTotalEncounters += region.encounterDialogueTrees.size()
-		
-	return newTotalEncounters
-
 func _get_timeline_index_of_current_region_start() -> int:
 	var currentIndex : int = gamestateJSON.timelineIndex
 	for i in range(currentIndex, -1, -1):
@@ -186,7 +174,7 @@ func _get_timeline_index_of_current_region_start() -> int:
 func _get_total_encounters_for_next_region() -> int:
 	var newTotalEncounters : int = 1
 	
-	for i in range(_get_timeline_index_of_next_region_start() + 1, gameTimeline.timeline.size()):
+	for i in range(gameTimeline._get_timeline_index_of_next_region_start() + 1, gameTimeline.timeline.size()):
 		var region : RegionInfo = gameTimeline.timeline[i]
 		if region.increaseRegion == true:
 			break
@@ -194,15 +182,6 @@ func _get_total_encounters_for_next_region() -> int:
 		newTotalEncounters += region.encounterDialogueTrees.size()
 		
 	return newTotalEncounters
-
-func _get_timeline_index_of_next_region_start() -> int:
-	var currentIndex : int = gamestateJSON.timelineIndex + 1
-	for i in range(currentIndex, gameTimeline.timeline.size()):
-		var region : RegionInfo = gameTimeline.timeline[i]
-		if region.increaseRegion == true:
-			return i
-		
-	return -1
 
 #----------------------ANIMATIONS----------------------
 signal finishedAnimating
@@ -235,8 +214,8 @@ func _show_visual():
 		mapEncounterNodes[i]._animate_show()
 		await get_tree().create_timer(MAP_NODE_DELAY).timeout
 func _animate_line():
-	if transitionEncounter.transitionState == TransitionManager.TransitionStates.mainMenuTraveling && currentEncounterNumber > 1:
-		currentEncounterNumber -= 1
+	#if transitionEncounter.transitionState == TransitionManager.TransitionStates.mainMenuTraveling && currentEncounterNumber > 1:
+		#currentEncounterNumber -= 1
 	for i in range(0, currentEncounterNumber - 1):
 		await _animate_line_point(i + 1)
 func _animate_line_point(i : int, isWithPlayer : bool = false, goBackwards : bool = false):
@@ -335,8 +314,8 @@ func _move_player(endingMapNodePos : int):
 			await _move_player_to_next_region()
 			return
 	
-	if transitionEncounter.transitionState == TransitionManager.TransitionStates.mainMenuTraveling && currentEncounterNumber > 1:
-		currentEncounterNumber -= 1
+	#if transitionEncounter.transitionState == TransitionManager.TransitionStates.mainMenuTraveling && currentEncounterNumber > 1:
+		#currentEncounterNumber -= 1
 	
 	var step : int = 1
 	if endingMapNodePos - currentEncounterNumber < 0:
@@ -451,6 +430,6 @@ func _set_player_ending_pos() -> int:
 	return -1
 
 func _is_next_timeline_index_new_region() -> bool:
-	if currentEncounterNumber == _get_total_encounters_for_current_region():
+	if currentEncounterNumber == gameTimeline._get_total_encounters_for_current_region():
 		return true
 	return false
