@@ -5,7 +5,10 @@ class_name GameTimeline
 @export var timeline : Array[RegionInfo]
 
 #---------------
-var gamestateJSON : GamestateJSON = GamestateJSON.new()
+var gamestateJSON : GamestateJSON = null
+
+func _init() -> void:
+	gamestateJSON = GlobalReferences.gamestateJSON
 
 func _get_current_encounter_dialogue_tree() -> EncounterDialogueTree:
 	var totalEncountersForCurrentRegion : int = _get_total_encounters_for_current_region()

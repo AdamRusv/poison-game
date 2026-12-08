@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://hthlogsf8bys"]
+
+[ext_resource type="Script" uid="uid://k5v7a5o4qee3" path="res://2_Scripts/2_Independent/end screen transition.gd" id="1_ssc0y"]
+[ext_resource type="Texture2D" uid="uid://cl7exv067rndj" path="res://0_Art/New_Art(Needs Sorting)/Turn Atlas Page Cursor-Sheet.png" id="4_ssc0y"]
+[ext_resource type="Theme" uid="uid://cwlqkqp53luod" path="res://6_Other/reverse large font.tres" id="7_wd3yg"]
+[ext_resource type="Theme" uid="uid://doykia4nvd4tf" path="res://6_Other/reverse medium font.tres" id="8_j7set"]
+
+[sub_resource type="Gradient" id="Gradient_slp2b"]
+interpolation_mode = 1
+colors = PackedColorArray(0, 0, 0, 0, 0.8039216, 0.7294118, 0.5803922, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_504ay"]
+gradient = SubResource("Gradient_slp2b")
+width = 640
+height = 360
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="End Screen" type="Control" unique_id=1976091023 node_paths=PackedStringArray("header", "description", "arrow", "transitionBackground")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ssc0y")
+header = NodePath("CanvasLayer/MarginContainer/VBoxContainer/header/congrats")
+description = NodePath("CanvasLayer/MarginContainer/VBoxContainer/header2/congrats")
+arrow = NodePath("CanvasLayer/TextureRect")
+transitionBackground = NodePath("CanvasLayer/transition background")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1445101702]
+
+[node name="transition background" type="TextureRect" parent="CanvasLayer" unique_id=1649384069]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_504ay")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=529032912]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1514974452]
+layout_mode = 2
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="header" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1460230898]
+layout_mode = 2
+
+[node name="congrats" type="RichTextLabel" parent="CanvasLayer/MarginContainer/VBoxContainer/header" unique_id=1644567641]
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = false
+layout_mode = 2
+theme = ExtResource("7_wd3yg")
+bbcode_enabled = true
+text = "[wave amp=25.0 freq=3.0 connected=1]Congratulations!!!
+
+You have completed the Atropa Demo[/wave]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="header2" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=981459155]
+layout_mode = 2
+
+[node name="congrats" type="RichTextLabel" parent="CanvasLayer/MarginContainer/VBoxContainer/header2" unique_id=464000370]
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = false
+layout_mode = 2
+theme = ExtResource("8_j7set")
+bbcode_enabled = true
+text = "Please let us know how your experience
+was by leaving a comment under the Atropa's Store Page!"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=792797658]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 344.0
+offset_top = 323.0
+offset_right = 408.0
+offset_bottom = 363.0
+rotation = 1.5707964
+texture = ExtResource("4_ssc0y")
+stretch_mode = 3

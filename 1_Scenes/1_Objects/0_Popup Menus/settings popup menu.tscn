@@ -109,6 +109,7 @@ theme_override_constants/separation = 10
 theme_override_styles/separator = SubResource("StyleBoxEmpty_gnbqg")
 
 [node name="fullscreen" type="MarginContainer" parent="VBoxContainer/description/VBoxContainer" unique_id=785251734 node_paths=PackedStringArray("buttonSelf", "visual", "label")]
+visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4

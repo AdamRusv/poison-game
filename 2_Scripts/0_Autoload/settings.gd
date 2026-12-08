@@ -10,7 +10,7 @@ func _ready() -> void:
 	randomize()
 	settingsJSON._load_settings()
 	togglefullscreen.connect(_toggle_fullscreen)
-	_update_fullscreen()
+	#_update_fullscreen()
 	_update_audio()
 
 func _update_audio():
