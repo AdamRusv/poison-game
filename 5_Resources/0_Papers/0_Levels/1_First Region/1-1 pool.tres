@@ -96,7 +96,6 @@ encounterDialogueTrees = Array[ExtResource("3_qtugq")]([SubResource("Resource_jy
 traitSheet = SubResource("Resource_te4kt")
 characterSheets = Array[ExtResource("1_oqxm6")]([ExtResource("2_7mm3k"), ExtResource("3_7mm3k"), ExtResource("4_dydx3"), ExtResource("5_ej8tf")])
 maxCountryCount = 2
-noteSheet = false
 music = ExtResource("8_4ptck")
 increaseRegion = true
 metadata/_custom_type_script = "uid://851asxmj8i78"

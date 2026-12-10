@@ -192,6 +192,11 @@ const PLAYER_INTRO_DURATION : float = 1.0
 const LABEL_FADE_IN_DURATION : float = 0.2
 const PLAYER_WALK_BETWEEN_MAP_NODES_DURATION : float = 1.2
 const VISUALS_SLIDE_DURATION : float = 1
+const LAND_SFX_POINT : float = 0.9
+
+var popSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/pop2.wav")
+var swoopSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/swoop1.wav")
+var landSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/thud1.wav")
 
 func _trigger_show_animations():
 	await _show_visual()
@@ -212,6 +217,7 @@ func _trigger_show_animations():
 func _show_visual():
 	for i in range(0, mapEncounterNodes.size()):
 		mapEncounterNodes[i]._animate_show()
+		SoundManager._create_sfx(popSFX)
 		await get_tree().create_timer(MAP_NODE_DELAY).timeout
 func _animate_line():
 	#if transitionEncounter.transitionState == TransitionManager.TransitionStates.mainMenuTraveling && currentEncounterNumber > 1:
@@ -223,6 +229,7 @@ func _animate_line_point(i : int, isWithPlayer : bool = false, goBackwards : boo
 		return
 	
 	var newTween : Tween = create_tween()
+	SoundManager._create_sfx(swoopSFX)
 	
 	var duration : float = LINE_TRAVEL_TIME
 	if isWithPlayer == true:
@@ -255,6 +262,8 @@ func _intro_player():
 	
 	newTween.tween_property(playerIcon, "offset_transform_position:y", 0.0, PLAYER_INTRO_DURATION)\
 	.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	
+	newTween.tween_callback(SoundManager._create_sfx.bind(landSFX)).set_delay(PLAYER_INTRO_DURATION * LAND_SFX_POINT)
 	
 	await newTween.finished
 
@@ -361,6 +370,7 @@ func _move_player_to_next_region():
 	newTween.tween_property(playerShadow, "global_position", targetPos, duration)\
 	.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	
+	SoundManager._create_sfx(swoopSFX)
 	line.add_point(linePoints[linePoints.size() - 1])
 	newTween.tween_method(_set_point_position.bind(line.get_point_count() - 1), linePoints[linePoints.size() - 1], firstNextMapNodePos, duration)\
 	.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
