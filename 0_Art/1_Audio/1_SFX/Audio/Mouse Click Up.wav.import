@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://t8q7qr4iq60"
+path="res://.godot/imported/Mouse Click Up.wav-7f39d305c5356fb412b1e0a9a87e671e.sample"
+
+[deps]
+
+source_file="res://0_Art/1_Audio/1_SFX/Audio/Mouse Click Up.wav"
+dest_files=["res://.godot/imported/Mouse Click Up.wav-7f39d305c5356fb412b1e0a9a87e671e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

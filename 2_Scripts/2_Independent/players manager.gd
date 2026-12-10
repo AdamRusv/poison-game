@@ -22,6 +22,7 @@ var opponentRange : Vector2i = Vector2i.ZERO
 var playerRange : Vector2i = Vector2i.ZERO
 var isDrinking : bool = false
 var isGrabbingDrink : bool = false
+var gulpSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/gulp1.wav")
 
 func _ready() -> void:
 	_set_connections()
@@ -73,6 +74,7 @@ func _pause_at_standing_holding_cup():
 		isDrinking = true
 		
 		await get_tree().create_timer(0.3).timeout
+		SoundManager._create_sfx(gulpSFX)
 		players[0].play()
 		players[1].play()
 

@@ -16,6 +16,8 @@ func _ready() -> void:
 
 func _set_connections():
 	super._set_connections()
+	onEnter.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_HOVER_SFX, -10.0))
+	onClicked.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES))
 	onClicked.connect(_go_to_next_encounter)
 	gameplayManager.playerDied.connect(_show)
 

@@ -49,6 +49,8 @@ var maxCountries : int = 0
 var pageFlipMaterial : ShaderMaterial = null
 var coverMaterial : ShaderMaterial = null
 var activeMaterial : ShaderMaterial = null
+var pageFlipSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/page flip1.wav")
+var flutterSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/flutter1.wav")
 
 func _init() -> void:
 	canBePacket = false
@@ -71,7 +73,7 @@ func _ready() -> void:
 	pageFlipMaterial = atlasSinglePageSprite.material
 	coverMaterial = coverSprite.material
 	activeMaterial = coverMaterial
-	coverMaterial.set_shader_parameter("progress" , 0)
+	activeMaterial.set_shader_parameter("progress" , 0)
 	mapHolder.visible = false
 	_set_bend_amount(0)
 	_set_page_progress(0.0) # start book closed
@@ -132,6 +134,7 @@ func _go_to_next_left_page():
 	_prepare_turn(isClosingCover, 2)
 	await _update_pages(false)
 	mapHolder.visible = _is_first_page()
+	_play_page_flip_sfx()
 	await _animate_left_to_right_page_turn(0.4).finished
 
 	if _is_closed() == true:
@@ -151,6 +154,7 @@ func _go_to_next_right_page():
 	GlobalReferences.cursor.imageNode.frame = 0
 	_prepare_turn(isOpeningCover, -2)
 	await _update_pages(true)
+	_play_page_flip_sfx()
 	await _animate_right_to_left_page_turn(0.4).finished
 
 	if _is_first_page() == true:
@@ -160,6 +164,10 @@ func _go_to_next_right_page():
 
 	if isCustomAtlasHolder == true && _is_first_page():
 		mapHolder._turn_to_country(0)
+
+func _play_page_flip_sfx():
+	var pitchShift : float = pow(2.0, randf_range(-2.0, 2.0) / 12.0)
+	SoundManager._create_sfx(pageFlipSFX, 0.0, 1.0, pitchShift)
 
 func _prepare_turn(isCoverTurn : bool, pageBend : float):
 	if isCoverTurn:
@@ -348,6 +356,7 @@ func _play_flutter(toMain : bool):
 
 	await _wait_for_viewports()
 
+	SoundManager._create_sfx(flutterSFX)
 	for i in range(flutterCount):
 		var sheet : FlutterPage = flutterPool[i]
 
