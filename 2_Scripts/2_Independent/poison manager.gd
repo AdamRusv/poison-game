@@ -13,6 +13,7 @@ const NEUTRAL_POISON : Rect2 = Rect2(0, 0, 209, 64)
 const HOVERED_POISON : Rect2 = Rect2(209, 0, 209, 64)
 const GRABBED_POISON : Rect2 = Rect2(418, 0, 209, 64)
 
+var pourSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/pour1.wav")
 
 func _ready() -> void:
 	gameplayManager.poisonManager = self
@@ -46,6 +47,7 @@ func _oscillate_swords():
 func _on_enter():
 	if gameplayManager.holdingPoison == true || gameplayManager.cupIsPoisoned == true:
 		return
+	SoundManager._create_sfx(DefaultButton.MENU_HOVER_SFX, -10.0)
 	_set_poison_texture_to(HOVERED_POISON)
 
 func _on_exit():
@@ -56,7 +58,8 @@ func _on_exit():
 func _on_down():
 	if gameplayManager.cupIsPoisoned == true:
 		return
-	
+	SoundManager._create_sfx(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES)
+
 	gameplayManager.holdingPoison = true
 	gameplayManager.poisonGrabbed.emit()
 	_set_poison_texture_to(GRABBED_POISON)
@@ -86,6 +89,7 @@ func _on_up():
 	rightSword.visible = true
 
 func _trigger_place_poison():
+	SoundManager._create_sfx(pourSFX)
 	gameplayManager.cupIsPoisoned = true
 	gameplayManager.cupHasBeenPoisoned.emit()
 	

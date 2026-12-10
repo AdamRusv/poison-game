@@ -14,6 +14,7 @@ var swapTween : Tween
 var regionTransitionTween : Tween
 var requestedRegionMusic : RegionMusic = null
 var requestedLayerCount : int = 0
+var requestedMenuMusic : bool = false
 
 var currentRegionMusic : RegionMusic = null
 var stemPlayers : Array[AudioStreamPlayer] = []
@@ -48,11 +49,13 @@ func _loop_menu() -> AudioStreamPlayer:
 	return audioPlayer
 
 func _swap_to_menu():
-	if playingMenu == false: # swap to menu
-		if playingIntro == true:
-				return
-		playingMenu = true
-		_swap_music(_loop_menu())
+	if playingMenu == true && (regionTransitionTween == null || !regionTransitionTween.is_valid()):
+		return
+	requestedMenuMusic = true
+	requestedRegionMusic = null
+	if regionTransitionTween != null && regionTransitionTween.is_valid():
+		return
+	_transition_from_current_music()
 
 func _swap_music(track : AudioStreamPlayer):
 	playingIntro = false
@@ -74,6 +77,7 @@ func _swap_music(track : AudioStreamPlayer):
 func _set_region_music(music : RegionMusic, layerCount : int):
 	requestedRegionMusic = music
 	requestedLayerCount = layerCount
+	requestedMenuMusic = false
 
 	if regionTransitionTween != null && regionTransitionTween.is_valid():
 		return
@@ -82,6 +86,9 @@ func _set_region_music(music : RegionMusic, layerCount : int):
 		_set_unlocked_layers(layerCount)
 		return
 
+	_transition_from_current_music()
+
+func _transition_from_current_music():
 	_cancel_layer_tweens()
 	playingMenu = false
 	playingIntro = false
@@ -114,7 +121,9 @@ func _finish_region_transition():
 	currentRegionMusic = null
 	unlockedLayers = 0
 
-	if requestedRegionMusic != null:
+	if requestedMenuMusic:
+		currentTrack = _loop_menu()
+	elif requestedRegionMusic != null:
 		_start_region_music(requestedRegionMusic, requestedLayerCount)
 
 func _start_region_music(music : RegionMusic, layerCount : int):
