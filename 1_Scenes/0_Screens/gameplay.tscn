@@ -106,19 +106,37 @@ metadata/_custom_type_script = "uid://b27f4t7nco0r0"
 
 [sub_resource type="Resource" id="Resource_iwb75"]
 script = ExtResource("15_gdeut")
-title = "Country Notes:"
-info = "- Citizens who Lie about their Occupation are Fools"
+title = "Region Notes:"
+info = "- Citizens with an unlisted Occupation are Fools"
+metadata/_custom_type_script = "uid://dn3cxe2u865qv"
+
+[sub_resource type="Resource" id="Resource_ix3qg"]
+script = ExtResource("15_gdeut")
+title = "Additional Notes:"
+info = "If an attribute is proven false,
+remaining possibilities of that attribute must be separately proven true."
 metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
 [sub_resource type="Resource" id="Resource_balx4"]
 script = ExtResource("15_gdeut")
 title = "Race:"
-info = "- Satyrs Lie about their Occupation"
+info = "- Satyrs Lie about
+their Occupation"
+metadata/_custom_type_script = "uid://dn3cxe2u865qv"
+
+[sub_resource type="Resource" id="Resource_icpc4"]
+script = ExtResource("15_gdeut")
+title = "Occupation:"
+info = "- Fletchers are Fools
+
+- Doctors are Sages
+
+- Politicians are Fools"
 metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
 [sub_resource type="Resource" id="Resource_el062"]
 script = ExtResource("14_nsmby")
-pages = Array[ExtResource("15_gdeut")]([SubResource("Resource_iwb75"), SubResource("Resource_balx4")])
+pages = Array[ExtResource("15_gdeut")]([SubResource("Resource_iwb75"), SubResource("Resource_ix3qg"), SubResource("Resource_balx4"), SubResource("Resource_icpc4")])
 countryTitle = "Scrumpytown 2"
 funInfo = "Population: 8.3B
 

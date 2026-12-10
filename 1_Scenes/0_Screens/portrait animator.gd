@@ -29,7 +29,7 @@ func _setup_animation(rect: TextureRect):
 	
 	#skips individual sprites
 	if frameCount <= 1:
-		print("Skipping one frame anim")
+		#print("Skipping one frame anim")
 		return
 		
 	var atlas : AtlasTexture = AtlasTexture.new()

@@ -9,6 +9,13 @@ title = "Country Notes:"
 info = "- Poor Fishers are always Fools"
 metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
+[sub_resource type="Resource" id="Resource_rhbqo"]
+script = ExtResource("1_gq8fr")
+title = "Additional Notes:"
+info = "If an attribute is proven false,
+remaining possibilities of that attribute must be separately proven true."
+metadata/_custom_type_script = "uid://dn3cxe2u865qv"
+
 [sub_resource type="Resource" id="Resource_lnhvd"]
 script = ExtResource("1_gq8fr")
 title = "Status:"
@@ -31,7 +38,7 @@ metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
 [resource]
 script = ExtResource("2_is7pi")
-pages = Array[ExtResource("1_gq8fr")]([SubResource("Resource_1s26u"), SubResource("Resource_lnhvd"), SubResource("Resource_eb6uv")])
+pages = Array[ExtResource("1_gq8fr")]([SubResource("Resource_1s26u"), SubResource("Resource_rhbqo"), SubResource("Resource_lnhvd"), SubResource("Resource_eb6uv")])
 countryTitle = "Shloozyville"
 funInfo = "Population: 1.13M
 
