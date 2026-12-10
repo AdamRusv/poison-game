@@ -3,21 +3,19 @@ extends MarginContainer
 class_name PortraitManager
 
 @export var portraits : Array[PortraitAnimator] = []
-@export var gameplayManager : GameplayManager
 
 var portraitIndex : int = 0
 
 func _set_portrait() -> void:
-	_show_and_tell(portraitIndex)
+	_hide_and_update(portraitIndex)
 
-func _show_and_tell(index: int) -> void:
-	var regionNumber : int = -1
-	for i in range(0, gameplayManager.gamestateJSON.timelineIndex):
-		if gameplayManager.gameTimeline.timeline[i].increaseRegion == true:
-			regionNumber += 1
-	
+func _hide_and_update(index: int) -> void:
+		
 	for portrait in portraits:
 		portrait.visible = false
 		
-	if index >= 0 and index < portraits.size():
-		portraits[index].visible = true
+	if index >= 0:
+		if index < portraits.size():
+			portraits[index].visible = true
+		else:
+			portraits[portraits.size() - 1].visible = true
