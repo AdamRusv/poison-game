@@ -29,7 +29,7 @@ metadata/_custom_type_script = "uid://fn2tb2dtu6fj"
 
 [sub_resource type="Resource" id="Resource_77b1x"]
 script = ExtResource("2_0rfcv")
-dialogue = "OF COURSE I am! Do I look like a crumbum?"
+dialogue = "OF COURSE I am! Look at me!"
 metadata/_custom_type_script = "uid://fn2tb2dtu6fj"
 
 [sub_resource type="Resource" id="Resource_iwanq"]
@@ -50,7 +50,7 @@ title = "Character Sheet"
 info = Array[String]([", SHLOOZYVILLE
 
 
-1. Occupation: Cobbler
+1. Fool
 
 2. Status: Wealthy
 

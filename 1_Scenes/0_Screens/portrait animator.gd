@@ -10,6 +10,7 @@ var frameCount : int
 var animations : Array[Dictionary] = []
 
 
+
 func _ready():
 	for child in find_children("*", "TextureRect", true, false):
 		_setup_animation(child)
@@ -21,20 +22,23 @@ func _setup_animation(rect: TextureRect):
 		push_error("No sprite sheet was assigned to " + rect.name)
 		return
 		
+	if spriteSheet is AtlasTexture:
+		spriteSheet = spriteSheet.atlas
+		
 	frameCount = spriteSheet.get_width() / frameWidth
 	
 	#skips individual sprites
 	if frameCount <= 1:
-		print("Skipping animation: only one frame detected")
+		print("Skipping one frame anim")
 		return
-	
-	var atlas := AtlasTexture.new()
+		
+	var atlas : AtlasTexture = AtlasTexture.new()
 	atlas.atlas = spriteSheet
 	rect.texture = atlas
 	
-	var startingFrame := randi_range(0, frameCount - 1)
+	var startingFrame : int = randi_range(0, frameCount - 1)
 	
-	var animation := {
+	var animation : Dictionary = {
 		"atlas" : atlas,
 		"frameCount" : frameCount,
 		"frame" : startingFrame,
@@ -51,7 +55,7 @@ func _process(delta):
 	for animation in animations:
 		animation.timer += delta
 		
-		var duration := 1.0 / fps
+		var duration : float = 1.0 / fps
 		while animation.timer >= duration:
 			animation.timer -= duration
 			animation.frame = (animation.frame + 1) % animation.frameCount
@@ -59,5 +63,5 @@ func _process(delta):
 			_update_frame(animation)
 	
 func _update_frame(animation: Dictionary):
-	var sprite = animation.frame * frameWidth
+	var sprite : int = animation.frame * frameWidth
 	animation.atlas.region = Rect2(sprite, 0, frameWidth, frameHeight)

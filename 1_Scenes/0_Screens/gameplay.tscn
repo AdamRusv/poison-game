@@ -47,20 +47,29 @@ shader_parameter/speed = Vector2(-0.4, 0.4)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2y7yb"]
 atlas = ExtResource("10_kbhv0")
+region = Rect2(0, 0, 211, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6cxtl"]
 atlas = ExtResource("11_6wd5l")
+region = Rect2(0, 0, 211, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m3u72"]
 atlas = ExtResource("12_kqvvj")
+region = Rect2(0, 0, 211, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fqukk"]
 atlas = ExtResource("14_wsies")
+region = Rect2(0, 0, 211, 257)
 
 [sub_resource type="Resource" id="Resource_nsmby"]
 script = ExtResource("15_gdeut")
-title = "Race:"
-info = "- Satyrs are Fools"
+title = "GLOBAL NOTES:"
+info = "Proving one attribute false does not prove another true
+
+
+Race:
+
+- Satyrs are Fools"
 metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
 [sub_resource type="Resource" id="Resource_kqvvj"]
@@ -81,8 +90,13 @@ metadata/_custom_type_script = "uid://b27f4t7nco0r0"
 
 [sub_resource type="Resource" id="Resource_iwb75"]
 script = ExtResource("15_gdeut")
-title = "Country Notes:"
-info = "- Citizens who Lie about their Occupation are Fools"
+title = "GLOBAL NOTES:"
+info = "Proving one attribute false does not prove another part of the same attribute true
+
+
+Country Notes:
+
+- Unlisted occupations are Fools"
 metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
 [sub_resource type="Resource" id="Resource_balx4"]
@@ -91,9 +105,19 @@ title = "Race:"
 info = "- Satyrs Lie about their Occupation"
 metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
+[sub_resource type="Resource" id="Resource_wsies"]
+script = ExtResource("15_gdeut")
+title = "Occupation:"
+info = "- 	Fletchers are Fools
+
+- Doctors are Sages
+
+- Anthropologists are Fools"
+metadata/_custom_type_script = "uid://dn3cxe2u865qv"
+
 [sub_resource type="Resource" id="Resource_el062"]
 script = ExtResource("14_nsmby")
-pages = Array[ExtResource("15_gdeut")]([SubResource("Resource_iwb75"), SubResource("Resource_balx4")])
+pages = Array[ExtResource("15_gdeut")]([SubResource("Resource_iwb75"), SubResource("Resource_balx4"), SubResource("Resource_wsies")])
 countryTitle = "Scrumpytown 2"
 funInfo = "Population: 8.3B
 
@@ -1107,12 +1131,11 @@ patch_margin_top = 5
 patch_margin_right = 5
 patch_margin_bottom = 5
 
-[node name="Character" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1308443707 node_paths=PackedStringArray("containers")]
+[node name="Character" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1308443707]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_right = -2
 script = ExtResource("8_wsies")
-containers = [NodePath("Tutorial Region Background"), NodePath("Region 1 Background")]
 
 [node name="Tutorial Region Background" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character" unique_id=410841854]
 layout_mode = 2
@@ -1148,7 +1171,6 @@ texture = SubResource("AtlasTexture_m3u72")
 stretch_mode = 2
 
 [node name="Region 1 Background" type="MarginContainer" parent="Layout/HBoxContainer/MarginContainer/VBoxContainer/Character" unique_id=1452728162]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 3
 theme_override_constants/margin_top = 3
@@ -1252,6 +1274,7 @@ offset_bottom = 151.0
 mouse_filter = 2
 
 [node name="Flat Mockup" type="TextureRect" parent="." unique_id=904773487]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
