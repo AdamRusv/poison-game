@@ -5,6 +5,7 @@ class_name GameplayManager
 @export var gameTimelineRef : GameTimeline
 @export var atlasHolder : AtlasHolder
 @export var timelineCounterLabel : RichTextLabel
+@export var portraitManager : PortraitManager
 
 var accessibilityManager : AccessibilityManager
 var playmatManager : PlaymatManager
@@ -77,6 +78,7 @@ func _update_timeline_counter():
 		if gameTimeline.timeline[i].increaseRegion == true:
 			regionNumber += 1
 		
+	portraitManager._hide_and_update(regionNumber)
 	timelineCounterLabel.text = str(regionNumber) + " - " + str(gameTimeline._get_current_encounter_number())
 
 #- - -
