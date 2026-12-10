@@ -9,6 +9,8 @@ class_name CupsManager
 ##0 is opponent, 1 is player
 @export var visualIndicators : Array[AnimatedSprite2D]
 
+var glassTapSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/glass tap1.wav")
+
 func _ready() -> void:
 	gameplayManager.cupsManager = self
 	_set_connections()
@@ -29,6 +31,7 @@ func _setup_indicators():
 func _enter_poison_over_cup(cupIndex : int):
 	if gameplayManager.holdingPoison == false:
 		return
+	SoundManager._create_sfx(glassTapSFX)
 	GlobalReferences.cursor.imageNode.frame = 0
 	
 	_set_indicator_to_poison(visualIndicators[cupIndex])

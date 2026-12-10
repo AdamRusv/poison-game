@@ -13,6 +13,10 @@ var gamestateJSON : GamestateJSON = GamestateJSON.new()
 
 func _ready() -> void:
 	gamestateJSON._load_gamestate()
+	
+	if get_tree().current_scene.name != "Title":
+		reset.visible = false
+	
 	_set_connections()
 func _set_connections():
 	fullscreen.onClicked.connect(Settings._toggle_fullscreen)
@@ -27,6 +31,16 @@ func _set_connections():
 	sfx.onRightClicked.connect(Settings._manage_sfx.bind(1))
 	
 	reset.onClicked.connect(_reset_save)
+
+	for button in [fullscreen, reset]:
+		button.onEnter.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_HOVER_SFX, -10.0))
+		button.onClicked.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES))
+
+	for button in [master, music, sfx]:
+		button.onLeftEnter.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_HOVER_SFX, -10.0))
+		button.onRightEnter.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_HOVER_SFX, -10.0))
+		button.onLeftClicked.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES))
+		button.onRightClicked.connect(SoundManager._create_sfx.bind(DefaultButton.MENU_ACTIVATION_SFX, -4.0, DefaultButton.MENU_ACTIVATION_PITCH_TWO_SEMITONES))
 
 func _process(delta: float) -> void:
 	_update_labels()

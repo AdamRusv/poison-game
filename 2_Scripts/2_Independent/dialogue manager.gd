@@ -10,6 +10,7 @@ class_name DialogueManager
 signal currentBranchHasEnded
 
 var newBranchSeparatorRef : PackedScene = preload("res://1_Scenes/1_Objects/new branch separator.tscn")
+var dialoguePopSFX : AudioStream = preload("res://0_Art/1_Audio/1_SFX/Audio/pop1.wav")
 
 var introFinished : bool = false
 
@@ -132,6 +133,7 @@ func _create_new_dialogue_branch_separator():
 
 func _animate_new_dialogue_bubble(dialogueBubble : DialogueBubble):
 	currentAnimatingDialogueBubble = dialogueBubble
+	SoundManager._create_sfx(dialoguePopSFX)
 	
 	dialogueBubbleExpandTween = create_tween()
 	dialogueBubbleExpandTween.tween_property(currentAnimatingDialogueBubble.texture, "custom_minimum_size:x", currentAnimatingDialogueBubble.dialogueSize.x, 0.5)\

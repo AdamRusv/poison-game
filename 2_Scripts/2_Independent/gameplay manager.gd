@@ -6,6 +6,7 @@ class_name GameplayManager
 @export var atlasHolder : AtlasHolder
 @export var timelineCounterLabel : RichTextLabel
 
+var accessibilityManager : AccessibilityManager
 var playmatManager : PlaymatManager
 var poisonManager : PoisonManager
 var cupsManager : CupsManager
@@ -119,11 +120,11 @@ func _reset_gamestate_to_start_of_current_region():
 
 func _set_next_encounter():
 	playmatManager._save_paper_positions()
-
-	await TransitionManager._create_transition(TransitionManager.TransitionStates.traveling)
-	
+	 
 	if gamestateJSON.timelineIndex >= gameTimeline.timeline.size() - 1 && gamestateJSON.currentRegionEncounterCount >= currentRegion.encounterDialogueTrees.size():
+		TransitionManager._create_transition(TransitionManager.TransitionStates.endScreen)
 		return
+	await TransitionManager._create_transition(TransitionManager.TransitionStates.traveling)
 
 	gamestateJSON._add_completed_character(gamestateJSON.timelineIndex, gamestateJSON.currentCharacterIndex)
 
