@@ -41,6 +41,7 @@
 [ext_resource type="Texture2D" uid="uid://dobqbiw2jxf47" path="res://0_Art/2_PNGs/player walk and sit-Sheet.png" id="27_gdeut"]
 [ext_resource type="Script" uid="uid://polpfbs4h78u" path="res://2_Scripts/2_Independent/player walking manager.gd" id="27_jnf4t"]
 [ext_resource type="Texture2D" uid="uid://basr4riowkgcd" path="res://0_Art/2_PNGs/opponent items.png" id="29_el062"]
+[ext_resource type="Texture2D" uid="uid://cfd153lq1jlhb" path="res://0_Art/New_Art(Needs Sorting)/Right Table Sprite Runner No Slice.png" id="44_ng4sj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fb3j3"]
 shader = ExtResource("2_1cjw6")
@@ -82,6 +83,12 @@ region = Rect2(0, 0, 213, 256)
 atlas = ExtResource("14_wsies")
 region = Rect2(0, 0, 211, 0)
 
+[sub_resource type="Resource" id="Resource_ix3qg"]
+script = ExtResource("15_gdeut")
+title = "GLOBAL NOTES:"
+info = "If an attribute is proven false, remaining possibilities of that attribute must be separately proven true."
+metadata/_custom_type_script = "uid://dn3cxe2u865qv"
+
 [sub_resource type="Resource" id="Resource_nsmby"]
 script = ExtResource("15_gdeut")
 title = "Race:"
@@ -90,7 +97,7 @@ metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
 [sub_resource type="Resource" id="Resource_kqvvj"]
 script = ExtResource("14_nsmby")
-pages = Array[ExtResource("15_gdeut")]([SubResource("Resource_nsmby")])
+pages = Array[ExtResource("15_gdeut")]([SubResource("Resource_ix3qg"), SubResource("Resource_nsmby")])
 countryTitle = "Scrumpytown"
 funInfo = "Population: 1
 
@@ -110,18 +117,10 @@ title = "Region Notes:"
 info = "- Citizens with an unlisted Occupation are Fools"
 metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
-[sub_resource type="Resource" id="Resource_ix3qg"]
-script = ExtResource("15_gdeut")
-title = "Additional Notes:"
-info = "If an attribute is proven false,
-remaining possibilities of that attribute must be separately proven true."
-metadata/_custom_type_script = "uid://dn3cxe2u865qv"
-
 [sub_resource type="Resource" id="Resource_balx4"]
 script = ExtResource("15_gdeut")
 title = "Race:"
-info = "- Satyrs Lie about
-their Occupation"
+info = "- Satyrs Lie about their Occupation"
 metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
 [sub_resource type="Resource" id="Resource_icpc4"]
@@ -136,7 +135,7 @@ metadata/_custom_type_script = "uid://dn3cxe2u865qv"
 
 [sub_resource type="Resource" id="Resource_el062"]
 script = ExtResource("14_nsmby")
-pages = Array[ExtResource("15_gdeut")]([SubResource("Resource_iwb75"), SubResource("Resource_ix3qg"), SubResource("Resource_balx4"), SubResource("Resource_icpc4")])
+pages = Array[ExtResource("15_gdeut")]([SubResource("Resource_ix3qg"), SubResource("Resource_iwb75"), SubResource("Resource_balx4"), SubResource("Resource_icpc4")])
 countryTitle = "Scrumpytown 2"
 funInfo = "Population: 8.3B
 
@@ -149,6 +148,95 @@ metadata/_custom_type_script = "uid://gp81tvupt8kv"
 script = ExtResource("16_jnf4t")
 countryInfos = Array[ExtResource("14_nsmby")]([SubResource("Resource_el062")])
 metadata/_custom_type_script = "uid://b27f4t7nco0r0"
+
+[sub_resource type="Shader" id="Shader_xesiu"]
+code = "shader_type canvas_item;
+
+uniform highp float move_speed = 7.0;
+uniform highp float shape_size = 2.5;
+
+uniform highp vec4 color_1 : source_color = vec4(0, 0, 0, 1.0);
+uniform highp vec4 color_2 : source_color = vec4(0, 0, 0, 1.0);
+uniform highp vec4 color_3 : source_color = vec4(0, 0, 0, 1.0);
+
+
+vec4 effect(vec2 screen_size, vec2 screen_coords) {
+    highp vec2 uv = (
+        screen_coords
+        - 0.5 * screen_size
+    ) / length(screen_size);
+
+    uv *= 12.0;
+
+    highp float movement = TIME * move_speed;
+    highp vec2 uv2 = vec2(uv.x + uv.y);
+
+    for (int i = 0; i < 3; i++) {
+        uv2 += sin(max(uv.x, uv.y)) + uv;
+
+        uv += 0.35 * vec2(
+            cos(
+                5.1123314
+                + 0.353 * uv2.y
+                + movement * 0.131121
+            ),
+            sin(
+                uv2.x
+                - 0.113 * movement
+            )
+        );
+
+        uv -= 0.35 * (
+            cos(uv.x + uv.y)
+            - sin(uv.x * 0.711 - uv.y)
+        );
+    }
+
+    highp vec2 shape_uv = uv / shape_size;
+
+    highp float horizontal_shapes = cos(
+        shape_uv.x * 2.0
+        + movement * 0.025
+    );
+
+    highp float vertical_shapes = cos(
+        shape_uv.y * 2.0
+        - movement * 0.018
+    );
+
+    highp float diagonal_shapes = sin(
+        (shape_uv.x + shape_uv.y) * 1.25
+        + movement * 0.012
+    );
+
+    highp float shape_value =
+        horizontal_shapes
+        + vertical_shapes
+        + diagonal_shapes * 0.05;
+
+    // Divide the pattern into three solid-color regions.
+    highp float middle_mask = step(-0.35, shape_value);
+    highp float upper_mask = step(0.65, shape_value);
+
+    highp vec4 final_color = color_3;
+    final_color = mix(final_color, color_2, middle_mask);
+    final_color = mix(final_color, color_1, upper_mask);
+
+    return final_color;
+}
+
+
+void fragment() {
+    COLOR *= effect(TEXTURE_PIXEL_SIZE, UV);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d1yjy"]
+shader = SubResource("Shader_xesiu")
+shader_parameter/move_speed = 4.0
+shader_parameter/shape_size = 0.7
+shader_parameter/color_1 = Color(0.16090898, 0.1412898, 0.0942038, 1)
+shader_parameter/color_2 = Color(0.16869205, 0.14907855, 0.09808342, 1)
+shader_parameter/color_3 = Color(0.16090898, 0.1412898, 0.0942038, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_504ay"]
 atlas = ExtResource("4_gngdi")
@@ -1354,6 +1442,68 @@ paperHolder = NodePath("Parent/Paper Holder")
 spawnLocations = NodePath("Parent/Paper Holder/Spawn Locations")
 customAtlasHolder1 = SubResource("Resource_6wd5l")
 customAtlasHolder2 = SubResource("Resource_kbhv0")
+
+[node name="Playmat Background Holder" type="Control" parent="Layout/HBoxContainer/Playmat" unique_id=73905470]
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Section 1" type="Control" parent="Layout/HBoxContainer/Playmat/Playmat Background Holder" unique_id=1916652442]
+clip_contents = true
+anchors_preset = 0
+offset_left = -208.0
+offset_top = 2.0
+offset_right = 432.0
+offset_bottom = 362.0
+
+[node name="animated playmat background" type="Control" parent="Layout/HBoxContainer/Playmat/Playmat Background Holder/Section 1" unique_id=394247949]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 301.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Layout/HBoxContainer/Playmat/Playmat Background Holder/Section 1/animated playmat background" unique_id=1554783086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Layout/HBoxContainer/Playmat/Playmat Background Holder/Section 1/animated playmat background/SubViewportContainer" unique_id=1074094704]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+gui_snap_controls_to_pixels = false
+size = Vector2i(858, 665)
+render_target_update_mode = 0
+
+[node name="ColorRect" type="ColorRect" parent="Layout/HBoxContainer/Playmat/Playmat Background Holder/Section 1/animated playmat background/SubViewportContainer/SubViewport" unique_id=255387639]
+material = SubResource("ShaderMaterial_d1yjy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -233.0
+offset_top = -251.00003
+offset_right = 188.45337
+offset_bottom = 2.7598877
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0840566, 1.004887)
+
+[node name="New Color Runner No Slice" type="TextureRect" parent="Layout/HBoxContainer/Playmat" unique_id=1317859967]
+visible = false
+layout_mode = 2
+texture = ExtResource("44_ng4sj")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Layout/HBoxContainer/Playmat" unique_id=331557050]
 layout_mode = 2

@@ -80,7 +80,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_5w2qf")
 layout_mode = 2
 theme_override_constants/margin_left = 11
 theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 10
+theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 0
 
 [node name="Title Label" type="RichTextLabel" parent="Back Page/Region Info Container/Region Info Holder/Title Container" unique_id=1960617350]
@@ -94,7 +94,7 @@ scroll_active = false
 [node name="Title Seperation Container" type="MarginContainer" parent="Back Page/Region Info Container/Region Info Holder" unique_id=778606885]
 layout_mode = 2
 theme_override_constants/margin_left = 11
-theme_override_constants/margin_right = 10
+theme_override_constants/margin_right = 5
 
 [node name="Title Seperation Label" type="RichTextLabel" parent="Back Page/Region Info Container/Region Info Holder/Title Seperation Container" unique_id=1018712494]
 layout_mode = 2
@@ -112,8 +112,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_5w2qf")
 layout_mode = 2
 theme_override_constants/margin_left = 11
 theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_right = 5
 
 [node name="Info Label" type="RichTextLabel" parent="Back Page/Region Info Container/Region Info Holder/Info Container" unique_id=2036701758]
 layout_mode = 2
